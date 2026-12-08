@@ -1,1 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Zweiter Akt – Wir suchen sechs Menschen</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#2a0a10 0%,#120709 55%,#0b0506 100%);color:#f3eaea;line-height:1.7;min-height:100vh}
+header{text-align:center;padding:56px 20px 18px}
+.kicker{letter-spacing:.35em;text-transform:uppercase;font-size:.78rem;color:#ff8a98}
+h1{font-weight:normal;font-size:clamp(2rem,7vw,3.2rem);line-height:1.15;margin-top:10px;letter-spacing:.02em}
+h1 em{font-style:normal;color:#ff4d63}
+header p.lead{max-width:34em;margin:16px auto 0;color:#e2cfd2}
+main{max-width:720px;margin:0 auto;padding:0 20px 56px}
+section{margin-top:44px}
+h2{font-weight:normal;font-size:1.3rem;letter-spacing:.08em;color:#ff8a98;border-bottom:1px solid #4a2128;padding-bottom:8px;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid #6b2a33;background:#1c0c0f;border-radius:999px;padding:8px 16px;font-size:.98rem}
+.chip b{color:#ff4d63;font-weight:normal}
+.small{font-size:.9rem;color:#cdb7ba}
+.teaser{font-style:italic;color:#e2cfd2;margin-top:14px}
+.stage{background:#160a0d;border:1px solid #4a2128;border-radius:12px;padding:12px 8px 8px;margin-top:6px}
+svg{display:block;width:100%;height:auto}
+.slot{cursor:pointer}
+.slot circle{fill:#1c0c0f;stroke:#ff4d63;stroke-width:2.5;transition:all .15s}
+.slot text{fill:#ffd9de;font-family:Georgia,serif;font-size:21px;text-anchor:middle;pointer-events:none}
+.slot .q{font-size:34px;fill:#ff4d63}
+.slot:hover circle,.slot:focus circle{fill:#3a1219}
+.slot:focus{outline:none}
+.slot:focus-visible circle{stroke:#fff;stroke-width:4}
+.slot.sel circle{fill:#ff4d63;stroke:#fff}
+.slot.sel text,.slot.sel .q{fill:#fff}
+.slot.taken{cursor:default}
+.slot.taken circle{fill:#2b2b2b;stroke:#777;stroke-dasharray:5 4}
+.slot.taken text,.slot.taken .q{fill:#cfcfcf}
+.label{fill:#a98c90;font-family:Georgia,serif;font-size:15px;letter-spacing:.3em;text-anchor:middle}
+.pick{margin-top:16px;background:#1c0c0f;border:1px solid #6b2a33;border-radius:10px;padding:16px}
+.pick p{margin-bottom:12px}
+.btn{font:inherit;display:inline-block;background:#e0243f;color:#fff;border:0;border-radius:8px;padding:13px 22px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#ff4d63}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+ul.facts{list-style:none}
+ul.facts li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #2c1519}
+ul.facts li::before{content:"";position:absolute;left:4px;top:18px;width:9px;height:9px;border-radius:50%;background:#ff4d63}
+footer{text-align:center;padding:0 20px 44px}
+footer a,footer a:visited{color:#ff8a98;font-size:.9rem}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Roys Konzert · 19. Juni 2027</div>
+  <h1>Zweiter Akt.<br>Ich suche <em>sechs</em> Menschen.</h1>
+  <p class="lead">Wenn der Vorhang zum zweiten Teil aufgeht, soll die Bühne nicht leer sein. Und ein paar von euch sollen dabei sein.</p>
+</header>
 
+<main>
+  <section aria-labelledby="h-was">
+    <h2 id="h-was">Was ich verrate</h2>
+    <div class="chips">
+      <span class="chip"><b>Rote</b> High Heels</span>
+      <span class="chip">Sonst alles <b>schwarz</b></span>
+      <span class="chip">Vogue &amp; Posing</span>
+      <span class="chip">Ballroom</span>
+      <span class="chip">Ein <b>Fächer</b></span>
+      <span class="chip">Maske? Kann, muss nicht</span>
+    </div>
+    <p class="teaser">Alles andere bleibt geheim, bis ihr dabei seid.</p>
+  </section>
+
+  <section aria-labelledby="h-plaetze">
+    <h2 id="h-plaetze">Die Aufstellung</h2>
+    <p class="small" style="margin-bottom:10px">Sieben Plätze, einer ist schon vergeben. Tippe auf einen freien Platz, um ihn dir zu sichern.</p>
+    <div class="stage">
+      <svg viewBox="0 0 640 410" role="group" aria-label="Aufstellung in zwei Reihen, Blick vom Publikum">
+        <text class="label" x="320" y="24">BÜHNE</text>
+        <line x1="20" y1="36" x2="620" y2="36" stroke="#4a2128" stroke-width="1.5"/>
+        <g class="slot" id="s-lh" tabindex="0" role="button" aria-label="Platz Links hinten, frei" data-name="Links hinten"><circle cx="60" cy="142" r="34"/><text class="q" x="60" y="154">?</text><text x="60" y="66">links</text><text x="60" y="90">hinten</text></g><g class="slot" id="s-lv" tabindex="0" role="button" aria-label="Platz Links vorn, frei" data-name="Links vorn"><circle cx="145" cy="250" r="34"/><text class="q" x="145" y="262">?</text><text x="145" y="310">links</text><text x="145" y="334">vorn</text></g><g class="slot" id="s-hm1" tabindex="0" role="button" aria-label="Platz Hinter der Mitte 1, frei" data-name="Hinter der Mitte 1"><circle cx="230" cy="142" r="34"/><text class="q" x="230" y="154">?</text><text x="230" y="66">hinten</text><text x="230" y="90">Mitte 1</text></g><g class="slot taken" aria-label="Zentrale Position, vergeben"><circle cx="315" cy="250" r="38"/><text x="315" y="256" style="font-size:15px">vergeben</text><text x="315" y="310">zentrale</text><text x="315" y="334">Position</text></g><g class="slot" id="s-hm2" tabindex="0" role="button" aria-label="Platz Hinter der Mitte 2, frei" data-name="Hinter der Mitte 2"><circle cx="400" cy="142" r="34"/><text class="q" x="400" y="154">?</text><text x="400" y="66">hinten</text><text x="400" y="90">Mitte 2</text></g><g class="slot" id="s-rv" tabindex="0" role="button" aria-label="Platz Rechts vorn, frei" data-name="Rechts vorn"><circle cx="485" cy="250" r="34"/><text class="q" x="485" y="262">?</text><text x="485" y="310">rechts</text><text x="485" y="334">vorn</text></g><g class="slot" id="s-rh" tabindex="0" role="button" aria-label="Platz Rechts hinten, frei" data-name="Rechts hinten"><circle cx="570" cy="142" r="34"/><text class="q" x="570" y="154">?</text><text x="570" y="66">rechts</text><text x="570" y="90">hinten</text></g>
+        <line x1="20" y1="368" x2="620" y2="368" stroke="#4a2128" stroke-width="1.5"/>
+        <text class="label" x="320" y="394">PUBLIKUM</text>
+      </svg>
+    </div>
+
+    <div class="pick" id="pick" aria-live="polite">
+      <p id="pick-text">Noch kein Platz gewählt.</p>
+      <a class="btn" id="pick-btn" href="#" aria-disabled="true">Diesen Platz anfragen</a>
+    </div>
+    <p class="small" style="margin-top:10px">Deine Anfrage geht als Nachricht an mich. Ich melde mich, lade dich in die Gruppe ein und schicke dir deinen persönlichen Link.</p>
+  </section>
+
+  <section aria-labelledby="h-aufwand">
+    <h2 id="h-aufwand">Was auf dich zukommt</h2>
+    <ul class="facts">
+      <li>Acht kurze Lernvideos, je 2 bis 3 Minuten, über die nächsten Monate verteilt</li>
+      <li>Die ersten beiden: Laufen in den Schuhen und ein bisschen Vogue und Ballroom. Das schafft jeder</li>
+      <li>Ein bis zwei gemeinsame Proben, plus Durchlauf am Konzerttag vormittags</li>
+      <li>Die roten Schuhe stelle ich, in deiner Größe</li>
+      <li>Auf der Bühne: etwa drei Posen und ein großer Auftritt</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <a href="mailto:roys_konzert_2027@gmx.de">Fragen? Schreib mir: roys_konzert_2027@gmx.de</a>
+</footer>
+
+<script>
+(function(){
+  var MAIL='roys_konzert_2027@gmx.de';
+  var slots=[].slice.call(document.querySelectorAll('.slot[data-name]'));
+  var txt=document.getElementById('pick-text'), btn=document.getElementById('pick-btn');
+  function choose(el){
+    slots.forEach(function(s){s.classList.remove('sel');});
+    el.classList.add('sel');
+    var n=el.getAttribute('data-name');
+    txt.textContent='Dein Wunschplatz: '+n+'.';
+    btn.setAttribute('aria-disabled','false');
+    var subj='Zweiter Akt: Ich will dabei sein ('+n+')';
+    var body='Hallo Roy,\n\nich möchte dabei sein und frage den Platz "'+n+'" an.\n\nMein Name: ';
+    btn.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  }
+  slots.forEach(function(s){
+    s.addEventListener('click',function(){choose(s);});
+    s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(s);}});
+  });
+  btn.addEventListener('click',function(e){if(btn.getAttribute('aria-disabled')==='true')e.preventDefault();});
+})();
+</script>
+</body>
+</html>
