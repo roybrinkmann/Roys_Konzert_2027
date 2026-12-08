@@ -127,6 +127,27 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(s);}});
   });
   btn.addEventListener('click',function(e){if(btn.getAttribute('aria-disabled')==='true')e.preventDefault();});
+
+  // Live-Stand der Plätze (Fallback: statisches Markup bleibt)
+  var IDS=['lh','lv','hm1','hm2','rv','rh'];
+  function markTaken(id){
+    var g=document.getElementById('s-'+id); if(!g)return;
+    g.classList.add('taken'); g.classList.remove('sel');
+    g.removeAttribute('id');g.removeAttribute('tabindex');g.removeAttribute('role');g.removeAttribute('data-name');
+    g.setAttribute('aria-label','Platz vergeben');
+    var c=g.querySelector('circle');c.setAttribute('r','38');
+    var q=g.querySelector('.q');if(q){q.setAttribute('class','');q.setAttribute('style','font-size:15px');q.setAttribute('y',String(+q.getAttribute('y')-6));q.textContent='vergeben';}
+    slots=slots.filter(function(x){return x!==g;});
+    if(txt.textContent.indexOf('Wunschplatz')===0 && !document.querySelector('.slot.sel')){txt.textContent='Tippe auf einen freien Platz.';btn.setAttribute('aria-disabled','true');btn.removeAttribute('href');}
+  }
+  fetch('/api/kiki?a=slots').then(function(r){return r.json();}).then(function(j){
+    (j.taken||[]).forEach(markTaken);
+    var n=(j.taken||[]).length, vergeben=n+1, frei=6-n;
+    var el=document.querySelector('p.small[style]');
+    if(el&&el.textContent.indexOf('Sieben Plätze')===0){
+      el.textContent='Sieben Plätze, '+(n===0?'die zentrale Position ist schon vergeben':(vergeben===1?'einer ist':'%d sind').replace('%d',['','','zwei','drei','vier','fünf','sechs','sieben'][vergeben])+' schon vergeben')+'. '+(frei>0?'Tippe auf einen freien Platz, um ihn dir zu sichern.':'Alle Plätze sind vergeben, schreib mir trotzdem, ich führe eine Warteliste.');
+    }
+  }).catch(function(){});
 })();
 </script>
 </body>
