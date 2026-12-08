@@ -1,1 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Zweiter Akt – Verwaltung</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#120709;color:#f3eaea;line-height:1.5;padding:20px;max-width:860px;margin:0 auto}
+h1{font-weight:normal;font-size:1.5rem;color:#ff8a98;margin-bottom:14px}
+h2{font-weight:normal;font-size:1.1rem;color:#ff8a98;margin:26px 0 10px;border-bottom:1px solid #4a2128;padding-bottom:6px}
+input,select,button{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid #6b2a33;background:#1c0c0f;color:#f3eaea}
+button{background:#7a1226;border-color:#ff4d63;cursor:pointer}
+button.ghost{background:#1c0c0f;border-color:#6b2a33}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.card{border:1px solid #4a2128;background:#160a0d;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.card b{font-size:1.05rem}
+.meta{color:#cdb7ba;font-size:.9rem}
+.bar{height:6px;background:#2b1418;border-radius:4px;margin:6px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:#ff4d63}
+.link{font-size:.78rem;word-break:break-all;color:#9c8488}
+.msg{margin:10px 0;color:#ffb3bd;min-height:1.4em}
+.hide{display:none}
+textarea{width:100%;height:110px;background:#1c0c0f;color:#f3eaea;border:1px solid #6b2a33;border-radius:8px;padding:8px;font:inherit;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>Zweiter Akt – Verwaltung</h1>
 
+<div id="login">
+  <div class="row"><input id="pw" type="password" placeholder="Admin-Passwort" autocomplete="current-password"><button id="go">Anmelden</button></div>
+  <p class="msg" id="lmsg"></p>
+</div>
+
+<div id="app" class="hide">
+  <h2>Person anlegen</h2>
+  <div class="row">
+    <input id="nname" placeholder="Vorname" maxlength="40">
+    <select id="nslot"><option value="">Platz später</option></select>
+    <button id="add">Anlegen</button>
+  </div>
+  <p class="msg" id="amsg"></p>
+
+  <h2>Mitglieder <span class="meta" id="count"></span></h2>
+  <div id="list"></div>
+
+  <h2>Schuhliste</h2>
+  <textarea id="shoes" readonly></textarea>
+  <div class="row"><button class="ghost" id="copyshoes">Liste kopieren</button></div>
+</div>
+
+<script>
+(function(){
+  var API='/api/kiki', PW='', DATA=null;
+  var $=function(i){return document.getElementById(i);};
+  function call(o){o.admin=PW;return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j;});});}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function linkFor(k){return location.origin+'/kiki23111906kph/mitglied/#k='+k;}
+  function copy(t,btn){
+    var done=function(){var o=btn.textContent;btn.textContent='Kopiert';setTimeout(function(){btn.textContent=o;},1400);};
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,function(){prompt('Zum Kopieren:',t);});else prompt('Zum Kopieren:',t);
+  }
+  function load(){
+    return call({a:'admin_list'}).then(function(j){
+      if(j._s===401){$('lmsg').textContent='Passwort falsch.';$('login').classList.remove('hide');$('app').classList.add('hide');sessionStorage.removeItem('kikiPw');return;}
+      if(j.error){$('lmsg').textContent=j.error;return;}
+      DATA=j;$('login').classList.add('hide');$('app').classList.remove('hide');render();
+    });
+  }
+  function slotOptions(sel,cur,taken,tok){
+    var h='<option value="">kein Platz</option>';
+    Object.keys(DATA.slots).forEach(function(s){
+      var t=taken[s]&&taken[s]!==tok;
+      h+='<option value="'+s+'"'+(cur===s?' selected':'')+(t?' disabled':'')+'>'+esc(DATA.slots[s])+(t?' (vergeben)':'')+'</option>';
+    });
+    sel.innerHTML=h;
+  }
+  function render(){
+    var M=DATA.members,V=DATA.videos,taken={};
+    M.forEach(function(m){if(m.slot)taken[m.slot]=m.k;});
+    var ns=$('nslot');ns.innerHTML='<option value="">Platz später</option>'+Object.keys(DATA.slots).filter(function(s){return !taken[s];}).map(function(s){return '<option value="'+s+'">'+esc(DATA.slots[s])+'</option>';}).join('');
+    $('count').textContent='('+M.length+', davon '+M.filter(function(m){return m.slot;}).length+' mit Platz)';
+    var L=$('list');L.innerHTML='';
+    M.forEach(function(m){
+      var done=V.filter(function(v){return m.progress&&m.progress[v.id];}).length;
+      var d=document.createElement('div');d.className='card';
+      d.innerHTML='<b>'+esc(m.name)+'</b> <span class="meta">· '+(m.slot?esc(DATA.slots[m.slot]):'noch kein Platz')+' · '+(m.laenge?(m.laenge+' cm, EU '+m.groesse):'Schuhe offen')+' · Videos '+done+'/'+V.length+'</span>'
+        +'<div class="bar"><i style="width:'+Math.round(100*done/Math.max(1,V.length))+'%"></i></div>'
+        +'<div class="link">'+esc(linkFor(m.k))+'</div>'
+        +'<div class="row" style="margin-top:8px"><button class="ghost cp">Link kopieren</button><select class="sl"></select><button class="ghost del">Löschen</button></div>';
+      L.appendChild(d);
+      var sel=d.querySelector('.sl');slotOptions(sel,m.slot,taken,m.k);
+      d.querySelector('.cp').onclick=function(){copy(linkFor(m.k),this);};
+      sel.onchange=function(){call({a:'admin_slot',k:m.k,slot:sel.value}).then(function(j){if(j.error)alert(j.error);load();});};
+      d.querySelector('.del').onclick=function(){if(confirm(m.name+' wirklich löschen? Der Platz wird frei.'))call({a:'admin_del',k:m.k}).then(load);};
+    });
+    var lines=M.filter(function(m){return m.laenge;}).map(function(m){return m.name+' – '+(m.slot?DATA.slots[m.slot]:'ohne Platz')+' – Fußlänge '+m.laenge+' cm – EU '+m.groesse;});
+    $('shoes').value=lines.length?lines.join('\n'):'Noch keine Schuhangaben.';
+  }
+  $('go').onclick=function(){PW=$('pw').value;sessionStorage.setItem('kikiPw',PW);load();};
+  $('pw').addEventListener('keydown',function(e){if(e.key==='Enter')$('go').click();});
+  $('add').onclick=function(){
+    var n=$('nname').value.trim();if(!n){$('amsg').textContent='Bitte einen Vornamen eintragen.';return;}
+    call({a:'admin_add',name:n,slot:$('nslot').value}).then(function(j){
+      if(j.error){$('amsg').textContent=j.error;return;}
+      $('nname').value='';
+      var l=linkFor(j.k);
+      $('amsg').innerHTML='Angelegt: '+esc(n)+(j.warning?' ('+esc(j.warning)+')':'')+'<br><span class="link">'+esc(l)+'</span> ';
+      var b=document.createElement('button');b.className='ghost';b.textContent='Link kopieren';b.onclick=function(){copy(l,b);};$('amsg').appendChild(b);
+      load();
+    });
+  };
+  $('copyshoes').onclick=function(){copy($('shoes').value,this);};
+  var saved=sessionStorage.getItem('kikiPw');if(saved){PW=saved;load();}
+})();
+</script>
+</body>
+</html>
