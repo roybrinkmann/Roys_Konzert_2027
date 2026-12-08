@@ -1,1 +1,233 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Zweiter Akt – Dein Bereich</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#2a0a10 0%,#120709 55%,#0b0506 100%);color:#f3eaea;line-height:1.7;min-height:100vh}
+header{text-align:center;padding:48px 20px 10px}
+.kicker{letter-spacing:.35em;text-transform:uppercase;font-size:.78rem;color:#ff8a98}
+h1{font-weight:normal;font-size:clamp(1.9rem,6.5vw,2.8rem);line-height:1.2;margin-top:10px}
+h1 em{font-style:normal;color:#ff4d63}
+main{max-width:720px;margin:0 auto;padding:0 20px 56px}
+section{margin-top:40px}
+h2{font-weight:normal;font-size:1.3rem;letter-spacing:.08em;color:#ff8a98;border-bottom:1px solid #4a2128;padding-bottom:8px;margin-bottom:16px}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.step{border:1px solid #6b2a33;background:#1c0c0f;border-radius:999px;padding:6px 14px;font-size:.92rem;color:#cdb7ba}
+.step.ok{border-color:#ff4d63;color:#fff}
+.step.ok::before{content:"\2713\00a0";color:#ff4d63}
+.small{font-size:.9rem;color:#cdb7ba}
+.stage{background:#160a0d;border:1px solid #4a2128;border-radius:12px;padding:12px 8px 8px;margin-top:10px}
+svg{display:block;width:100%;height:auto}
+.slot{cursor:pointer}
+.slot circle{fill:#1c0c0f;stroke:#ff4d63;stroke-width:2.5;transition:all .15s}
+.slot text{fill:#ffd9de;font-family:Georgia,serif;font-size:21px;text-anchor:middle;pointer-events:none}
+.slot .q{font-size:34px;fill:#ff4d63}
+.slot:hover circle,.slot:focus circle{fill:#3a1219}
+.slot:focus{outline:none}
+.slot:focus-visible circle{stroke:#fff;stroke-width:4}
+.slot.sel circle{fill:#ff4d63;stroke:#fff}
+.slot.sel text,.slot.sel .q{fill:#fff}
+.slot.mine circle{fill:#e0243f;stroke:#fff;stroke-width:4}
+.slot.mine text,.slot.mine .q{fill:#fff}
+.slot.taken{cursor:default}
+.slot.taken circle{fill:#2b2b2b;stroke:#777;stroke-dasharray:5 4}
+.slot.taken text{fill:#cfcfcf}
+.slot .v{font-size:15px}
+.label{fill:#a98c90;font-family:Georgia,serif;font-size:15px;letter-spacing:.3em;text-anchor:middle}
+.box{background:#1c0c0f;border:1px solid #6b2a33;border-radius:10px;padding:16px;margin-top:14px}
+.btn{font:inherit;display:inline-block;background:#e0243f;color:#fff;border:0;border-radius:8px;padding:13px 22px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#ff4d63}
+.btn.ghost{background:transparent;border:1px solid #6b2a33;color:#ffd9de}
+.btn[disabled]{opacity:.45;cursor:default}
+label{display:block;font-size:.95rem;margin-top:12px;margin-bottom:4px;color:#ffd9de}
+input[type=text],input[type=number],input[type=password]{font:inherit;color:#f3eaea;background:#120709;border:1px solid #6b2a33;border-radius:8px;padding:11px 12px;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{min-height:1.6em;margin-top:10px;font-size:.95rem}
+.msg.err{color:#ff8a98}.msg.good{color:#9be3a8}
+.vid{background:#1c0c0f;border:1px solid #4a2128;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.vid.done{border-color:#7a2a35}
+.vid h3{font-weight:normal;font-size:1.05rem}
+.vid p{font-size:.92rem;color:#cdb7ba}
+.vbox{aspect-ratio:16/9;background:#120709;border:1px solid #4a2128;border-radius:8px;margin:10px 0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;flex-direction:column;gap:8px}
+.vbox iframe{width:100%;height:100%;border:0;border-radius:8px}
+.vbox.on{padding:0;display:block}
+video.vf{width:100%;border-radius:8px;margin:10px 0;background:#000}
+.soon{font-style:italic;color:#a98c90;margin-top:6px}
+.check{display:flex;align-items:center;gap:10px;margin-top:10px;cursor:pointer;color:#ffd9de}
+.check input{width:22px;height:22px;accent-color:#e0243f}
+.bar{height:10px;border-radius:999px;background:#2c1519;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:#e0243f;width:0;transition:width .3s}
+footer{text-align:center;padding:0 20px 44px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#wrap[hidden]{display:none}
+.center{text-align:center;padding:80px 20px}
+</style>
+</head>
+<body>
+<div id="err" class="center" hidden></div>
+<div id="wrap" hidden>
+<header>
+  <div class="kicker">Zweiter Akt · 19. Juni 2027</div>
+  <h1>Willkommen, <em id="name"></em>.</h1>
+  <div class="steps" id="steps"></div>
+</header>
+<main>
+  <section aria-labelledby="h1p">
+    <h2 id="h1p">1 · Dein Platz</h2>
+    <p class="small" id="platz-hint"></p>
+    <div class="stage"><svg id="svg" viewBox="0 0 640 410" role="group" aria-label="Aufstellung in zwei Reihen, Blick vom Publikum"></svg></div>
+    <div class="box">
+      <p id="platz-text">Noch kein Platz gewählt.</p>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="claim" disabled>Diesen Platz sichern</button>
+        <button class="btn ghost" id="release" hidden>Platz freigeben</button>
+      </div>
+      <div class="msg" id="platz-msg" role="status"></div>
+    </div>
+  </section>
 
+  <section aria-labelledby="h2p">
+    <h2 id="h2p">2 · Deine Schuhe</h2>
+    <p class="small">Die roten Stiefeletten bestelle ich für dich, sobald dein Platz feststeht. Die Schuhe fallen anders aus als das Etikett, deshalb brauche ich zwei Angaben von dir.</p>
+    <div class="box">
+      <div class="row">
+        <div><label for="laenge">Fußlänge in cm</label><input id="laenge" type="text" inputmode="decimal" placeholder="z. B. 27,5" autocomplete="off"></div>
+        <div><label for="groesse">Gewohnte Schuhgröße (EU)</label><input id="groesse" type="text" inputmode="decimal" placeholder="z. B. 43" autocomplete="off"></div>
+      </div>
+      <p class="small" style="margin-top:10px">So misst du: Stell den Fuß auf ein Blatt Papier, mach einen Strich an der Ferse und einen am längsten Zeh und miss den Abstand. Am besten abends, im Stehen.</p>
+      <div style="margin-top:12px"><button class="btn" id="save-profile">Speichern</button></div>
+      <div class="msg" id="profile-msg" role="status"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h3p">
+    <h2 id="h3p">3 · Lernvideos</h2>
+    <p class="small" id="vid-hint">Hake ein Video ab, wenn du es geschafft hast. Neue Videos kommen nach und nach.</p>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <p class="small" id="bar-text"></p>
+    <div id="videos" style="margin-top:14px"></div>
+  </section>
+</main>
+<footer><p class="small">Fragen? Stell sie in der WhatsApp-Gruppe, oft hat jemand dieselbe Frage. Und trefft euch gern zum gemeinsamen Üben.</p></footer>
+</div>
+
+<script>
+(function(){
+  var API='/api/kiki';
+  var K=null;
+  try{ var m=location.hash.match(/k=([A-Za-z0-9_-]+)/); if(m){K=m[1]; try{localStorage.setItem('kikiK',K);}catch(e){}} }catch(e){}
+  if(!K){ try{K=localStorage.getItem('kikiK');}catch(e){} }
+  var $=function(id){return document.getElementById(id);};
+  function showErr(t){ var e=$('err'); e.hidden=false; e.textContent=t; $('wrap').hidden=true; }
+  if(!K){ showErr('Dieser Link ist unvollständig. Bitte öffne den persönlichen Link, den Roy dir geschickt hat.'); return; }
+
+  function api(o){ o.k=K; return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j;});}); }
+  function msg(id,t,cls){ var e=$(id); e.textContent=t||''; e.className='msg'+(cls?' '+cls:''); }
+
+  var POS={ lh:[60,142,'back','links','hinten'], hm1:[230,142,'back','hinten','Mitte 1'], hm2:[400,142,'back','hinten','Mitte 2'], rh:[570,142,'back','rechts','hinten'],
+            lv:[145,250,'front','links','vorn'], rv:[485,250,'front','rechts','vorn'] };
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,t){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; return e; }
+
+  var D=null, sel=null;
+
+  function draw(){
+    var svg=$('svg'); svg.textContent='';
+    svg.appendChild(el('text',{'class':'label',x:320,y:24},'BÜHNE'));
+    svg.appendChild(el('line',{x1:20,y1:36,x2:620,y2:36,stroke:'#4a2128','stroke-width':1.5}));
+    function labels(g,x,y,row,l1,l2){ var ly=row==='back'?y-76:y+60; g.appendChild(el('text',{x:x,y:ly},l1)); g.appendChild(el('text',{x:x,y:ly+24},l2)); }
+    // zentrale Position
+    var z=el('g',{'class':'slot taken','aria-label':'Zentrale Position, vergeben'});
+    z.appendChild(el('circle',{cx:315,cy:250,r:38})); z.appendChild(el('text',{x:315,y:256,'class':'v'},'vergeben')); labels(z,315,250,'front','zentrale','Position'); svg.appendChild(z);
+    Object.keys(POS).forEach(function(s){
+      var p=POS[s], st=D.taken[s], cls='slot', lab=D.slots[s];
+      var g;
+      if(st==='other'){ cls+=' taken'; g=el('g',{'class':cls,'aria-label':'Platz '+lab+', vergeben'}); g.appendChild(el('circle',{cx:p[0],cy:p[1],r:38})); g.appendChild(el('text',{x:p[0],y:p[1]+6,'class':'v'},'vergeben')); }
+      else {
+        if(st==='mine') cls+=' mine'; else if(sel===s) cls+=' sel';
+        g=el('g',{'class':cls,tabindex:0,role:'button','aria-label':'Platz '+lab+(st==='mine'?', dein Platz':', frei')});
+        g.appendChild(el('circle',{cx:p[0],cy:p[1],r:34}));
+        g.appendChild(el('text',{'class':'q',x:p[0],y:p[1]+12},st==='mine'?'Du':'?'));
+        var pick=function(){ if(st==='mine') return; sel=s; draw(); upd(); };
+        g.addEventListener('click',pick); g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();} });
+      }
+      labels(g,p[0],p[1],p[2],p[3],p[4]); svg.appendChild(g);
+    });
+    svg.appendChild(el('line',{x1:20,y1:368,x2:620,y2:368,stroke:'#4a2128','stroke-width':1.5}));
+    svg.appendChild(el('text',{'class':'label',x:320,y:394},'PUBLIKUM'));
+  }
+
+  function upd(){
+    var mine=D.slot, c=$('claim'), r=$('release');
+    if(mine){ $('platz-text').textContent='Dein Platz: '+D.slots[mine]+'.'; $('platz-hint').textContent='Du hast deinen Platz. Willst du wechseln, tippe einen freien Platz an.'; }
+    else { $('platz-text').textContent= sel? 'Dein Wunschplatz: '+D.slots[sel]+'.' : 'Noch kein Platz gewählt.'; $('platz-hint').textContent='Tippe einen freien Platz an und sichere ihn dir. Erst dann ist er für die anderen weg.'; }
+    c.disabled=!sel; c.textContent=mine?'Auf diesen Platz wechseln':'Diesen Platz sichern'; r.hidden=!mine;
+    // Schritte
+    var done=D.videos.filter(function(v){return v.done;}).length;
+    var st=[[!!D.slot,'Platz'],[D.laenge!=null,'Schuhe'],[done>0,'Lernvideos']];
+    var box=$('steps'); box.textContent=''; st.forEach(function(s){ var d=document.createElement('span'); d.className='step'+(s[0]?' ok':''); d.textContent=s[1]; box.appendChild(d); });
+  }
+
+  function videos(){
+    var box=$('videos'); box.textContent=''; var done=0;
+    D.videos.forEach(function(v){
+      if(v.done) done++;
+      var c=document.createElement('div'); c.className='vid'+(v.done?' done':'');
+      var h=document.createElement('h3'); h.textContent=v.title; c.appendChild(h);
+      var p=document.createElement('p'); p.textContent=v.desc; c.appendChild(p);
+      if(v.available){
+        if(v.embed){
+          var b=document.createElement('div'); b.className='vbox';
+          var bt=document.createElement('button'); bt.className='btn'; bt.type='button'; bt.textContent='▶ Video laden';
+          var n=document.createElement('p'); n.className='small'; n.textContent='Beim Laden wird eine Verbindung zum Videoanbieter hergestellt.';
+          bt.addEventListener('click',function(){ var f=document.createElement('iframe'); f.src=v.embed; f.allow='fullscreen; picture-in-picture'; f.setAttribute('allowfullscreen',''); f.title=v.title; b.textContent=''; b.className='vbox on'; b.appendChild(f); });
+          b.appendChild(bt); b.appendChild(n); c.appendChild(b);
+        } else if(v.mp4){
+          var vf=document.createElement('video'); vf.className='vf'; vf.controls=true; vf.preload='none'; vf.src=v.mp4; c.appendChild(vf);
+        }
+        var l=document.createElement('label'); l.className='check';
+        var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=v.done;
+        cb.addEventListener('change',function(){ api({a:'progress',video:v.id,done:cb.checked}).then(function(j){ if(j.ok){ v.done=cb.checked; videos(); upd(); } else { cb.checked=!cb.checked; } }); });
+        l.appendChild(cb); l.appendChild(document.createTextNode('Geschafft')); c.appendChild(l);
+      } else { var s=document.createElement('p'); s.className='soon'; s.textContent='Folgt in Kürze.'; c.appendChild(s); }
+      var g=D.group[v.id]; if(v.available && D.total>1){ var gp=document.createElement('p'); gp.className='small'; gp.textContent=g+' von '+D.total+' haben es geschafft.'; c.appendChild(gp); }
+      box.appendChild(c);
+    });
+    var avail=D.videos.filter(function(v){return v.available;}).length;
+    $('bar').style.width=(avail? Math.round(100*D.videos.filter(function(v){return v.available&&v.done;}).length/avail):0)+'%';
+    $('bar-text').textContent= avail? (D.videos.filter(function(v){return v.available&&v.done;}).length+' von '+avail+' freigeschalteten Videos geschafft') : 'Das erste Video folgt in Kürze.';
+  }
+
+  function load(){
+    return api({a:'me'}).then(function(j){
+      if(j._s!==200){ showErr(j.error||'Etwas ist schiefgelaufen.'); return; }
+      D=j; $('name').textContent=j.name; $('wrap').hidden=false; $('err').hidden=true;
+      if(D.slot) sel=null;
+      $('laenge').value=D.laenge!=null? String(D.laenge).replace('.',','):''; $('groesse').value=D.groesse!=null? String(D.groesse).replace('.',','):'';
+      draw(); upd(); videos();
+    }).catch(function(){ showErr('Keine Verbindung. Bitte lade die Seite neu.'); });
+  }
+
+  $('claim').addEventListener('click',function(){
+    if(!sel) return; msg('platz-msg','');
+    api({a:'claim',slot:sel}).then(function(j){
+      if(j.ok){ msg('platz-msg','Gesichert. Dein Platz gehört dir.','good'); sel=null; load(); }
+      else { msg('platz-msg',j.error||'Das hat nicht geklappt.','err'); sel=null; load(); }
+    });
+  });
+  $('release').addEventListener('click',function(){ api({a:'release'}).then(function(){ msg('platz-msg','Platz freigegeben.','good'); load(); }); });
+  $('save-profile').addEventListener('click',function(){
+    api({a:'profile',laenge:$('laenge').value,groesse:$('groesse').value}).then(function(j){
+      if(j.ok){ msg('profile-msg','Gespeichert. Danke!','good'); load(); } else msg('profile-msg',j.error||'Das hat nicht geklappt.','err');
+    });
+  });
+  load();
+})();
+</script>
+</body>
+</html>
